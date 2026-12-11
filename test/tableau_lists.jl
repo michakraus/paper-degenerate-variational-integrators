@@ -7,7 +7,7 @@ const tableaus = (
     "Degenerate Variational" => tableaus_dvi(),
     "Gauss-Legendre SRK" => tableaus_srk_glrk(),
     "Gauss-Legendre FIRK" => tableaus_firk_glrk(),
-    "Gauss-Legendre VPRK" => tableaus_vprk_glrk(),
+    "Gauss-Legendre VPRK" => tableaus_vprk_glrk()
 )
 
 const nt = 1
@@ -17,7 +17,7 @@ const problems = (
     GeometricProblems.LotkaVolterra2dSingular,
     GeometricProblems.LotkaVolterra2dSymmetric,
     GeometricProblems.MasslessChargedParticleSingular,
-    GeometricProblems.MasslessChargedParticle,
+    GeometricProblems.MasslessChargedParticle
 )
 
 # Integrate a single time step. A `DomainError` is a legitimate outcome for these
