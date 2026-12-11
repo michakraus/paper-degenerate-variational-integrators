@@ -9,7 +9,7 @@ const problems = (
     GeometricProblems.LotkaVolterra2dSingular,
     GeometricProblems.LotkaVolterra2dSymmetric,
     GeometricProblems.MasslessChargedParticleSingular,
-    GeometricProblems.MasslessChargedParticle,
+    GeometricProblems.MasslessChargedParticle
 )
 
 # The Poincaré invariants of `run_poincare`, with a handful of sample points over a handful of time
@@ -30,11 +30,11 @@ const NT_TEST = 3
         loop = problem.f_loop,
         surface = problem.f_surface,
         first = problem.poincare_invariant_1st,
-        second = problem.poincare_invariant_2nd,
+        second = problem.poincare_invariant_2nd
     )
 
-    iode =
-        problem.iodeproblem(; timestep = problem.Δt, timespan = (0.0, NT_TEST * problem.Δt))
+    iode = problem.iodeproblem(; timestep = problem.Δt, timespan = (
+        0.0, NT_TEST * problem.Δt))
 
     # `CMDVI` runs at the given time step, `DVIA` at a tenth of it over the same time interval.
     mktempdir() do dir
@@ -45,10 +45,11 @@ const NT_TEST = 3
             ((CMDVI(), "cmdvi"), (DVIA(), "dvia", 10)),
             dir;
             nloop = NLOOP_TEST,
-            nsurface = NSURFACE_TEST,
+            nsurface = NSURFACE_TEST
         )
 
         for file in ("cmdvi", "dvia"), suffix in ("_poincare_1st", "_poincare_2nd")
+
             @test isfile(joinpath(dir, file * suffix * ".png"))
         end
     end
