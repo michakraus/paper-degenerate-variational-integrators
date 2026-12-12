@@ -9,7 +9,7 @@ PAGES = dvi \
         firk \
         vprk-gauss
 
-# One target per woven page, mirroring the matrix of .github/workflows/Documenter.yml:
+# One target per rendered page, mirroring the matrix of .github/workflows/Documenter.yml:
 # `make -j16 weave` reproduces its fan-out and `make -k` its `fail-fast: false`, so that a
 # crashing integrator does not cost us the remaining pages.
 PAGE_TARGETS = $(foreach problem,$(PROBLEMS),$(addprefix page/$(problem)/,$(PAGES)))
@@ -26,7 +26,7 @@ weave: $(PAGE_TARGETS)
 $(PAGE_TARGETS):
 	julia --color=yes --project=.. weave.jl $(word 2,$(subst /, ,$@)) $(word 3,$(subst /, ,$@))
 
-# `make -j4 lotka-volterra-2d-singular` weaves all pages of one problem.
+# `make -j4 lotka-volterra-2d-singular` renders all pages of one problem.
 define problem_target
 $(1): $(addprefix page/$(1)/,$(PAGES))
 endef

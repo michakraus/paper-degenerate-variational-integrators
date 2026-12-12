@@ -1,26 +1,20 @@
 
-using Weave
-
-Weave.set_chunk_defaults!(:echo => false, :results => "raw")
+include("../docs/render_page.jl")
 
 include("../src/massless-charged-particle-singular.jl")
 
-weave("weave/massless-charged-particle-singular-dvi.jmd",
-    out_path = "build/massless-charged-particle-singular",
-    doctype = "github",
-    mod = MasslessChargedParticleSingularDVI)
+render_page("weave/massless-charged-particle-singular-dvi.jmd",
+    "build/massless-charged-particle-singular",
+    MasslessChargedParticleSingularDVI)
 
-weave("weave/massless-charged-particle-singular-srk.jmd",
-    out_path = "build/massless-charged-particle-singular",
-    doctype = "github",
-    mod = MasslessChargedParticleSingularDVI)
+render_page("weave/massless-charged-particle-singular-srk.jmd",
+    "build/massless-charged-particle-singular",
+    MasslessChargedParticleSingularDVI)
 
-weave("weave/massless-charged-particle-singular-firk.jmd",
-    out_path = "build/massless-charged-particle-singular",
-    doctype = "github",
-    mod = MasslessChargedParticleSingularDVI)
+render_page("weave/massless-charged-particle-singular-firk.jmd",
+    "build/massless-charged-particle-singular",
+    MasslessChargedParticleSingularDVI)
 
-weave("weave/massless-charged-particle-singular-vprk-gauss.jmd",
-    out_path = "build/massless-charged-particle-singular",
-    doctype = "github",
-    mod = MasslessChargedParticleSingularDVI)
+render_page("weave/massless-charged-particle-singular-vprk-gauss.jmd",
+    "build/massless-charged-particle-singular",
+    MasslessChargedParticleSingularDVI)
