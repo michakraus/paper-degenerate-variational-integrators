@@ -14,10 +14,10 @@ const problems = (
 
 # The Poincaré invariants of `run_poincare`, with a handful of sample points over a handful of time
 # steps: what is asserted here is the wiring — that the ensemble is built, advected and evaluated,
-# that both figures are written where the woven page expects them, and that the `DVIA`/`DVIB` time
-# step refinement is honoured here as it is in `run_list`. The physics is asserted upstream, in the
-# GeometricProblems test suite, where the invariant error is checked to converge at the order of
-# the method.
+# that both figures are written where the rendered page expects them, and that the `DVIA`/`DVIB`
+# time step refinement is honoured here as it is in `run_list`. The physics is asserted upstream, in
+# the GeometricProblems test suite, where the invariant error is checked to converge at the order
+# of the method.
 #
 # `NSURFACE_TEST` is 45 = 9·10/2, the next Padua number below the production 231; the Chebyshev
 # plan rounds any other count up to one anyway.

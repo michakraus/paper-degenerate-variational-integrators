@@ -20,9 +20,9 @@ A page fails rather than carry an error or a value: an exception of a chunk prop
 `include_string` raises it, and a chunk whose value is not `nothing`, a chunk header with options,
 inline code (`` `j …` `` or `` `julia …` ``) and a chunk that is not closed each throw an
 `ArgumentError` that names the page and the line. So do three more forms of a chunk, of inline
-code and of options: a chunk opened by ```` ~~~julia ```` or ```` ```{julia} ````, a line that
-starts with `!` and white space, and a YAML header, a first line equal to `---`. A page that fails
-writes no page file.
+code and of options: a chunk opened by ```` ~~~julia ````, ```` ~~~{julia} ```` or
+```` ```{julia} ````, a line that starts with `!` and white space, and a YAML header, a first
+line equal to `---`. A page that fails writes no page file.
 """
 function render_page(source::AbstractString, out_dir::AbstractString, mod::Module)
     lines = readlines(source; keep = true)

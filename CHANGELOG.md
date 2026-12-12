@@ -25,13 +25,13 @@ failure this prevents.
   driver throws: an exception of a chunk propagates, and a chunk whose value is not `nothing`, a
   chunk header with options, inline code and a chunk that is not closed each raise an
   `ArgumentError` that names the page and the line. So do three more forms that Weave 0.10.12 reads
-  as code or options and the driver would copy as text: a chunk opened by ```` ~~~julia ```` or
-  ```` ```{julia} ````, a line that starts with `!` and white space, and a YAML header on the first
-  line. No page uses any of these. `test/integration/render_page.jl` compares the driver's output
-  for a fixture page with the page that Weave 0.10.12 wrote for it, up to trailing spaces and runs
-  of blank lines. On `lotka-volterra-2d-singular-dvi.jmd`, shortened to 20 steps (5 for the
-  Poincaré invariants), the driver and Weave 0.10.12 write the same page and the same 37 files
-  below the output directory.
+  as code or options and the driver would copy as text: a chunk opened by ```` ~~~julia ````,
+  ```` ~~~{julia} ```` or ```` ```{julia} ````, a line that starts with `!` and white space, and a
+  YAML header on the first line. No page uses any of these. `test/integration/render_page.jl`
+  compares the driver's output for a fixture page with the page that Weave 0.10.12 wrote for it, up
+  to trailing spaces and runs of blank lines. On `lotka-volterra-2d-singular-dvi.jmd`, shortened to
+  20 steps (5 for the Poincaré invariants), the driver and Weave 0.10.12 write the same page and the
+  same 37 files below the output directory.
 
 - **The bounds rise to GeometricIntegrators `"0.19"`, GeometricIntegratorsBase `"0.7"` and
   GeometricProblems `"0.10"`** (from `"0.18.6"`, `"0.6.9"` and `"0.9.1"`), in `Project.toml`.
