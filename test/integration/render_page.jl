@@ -29,6 +29,11 @@ end
 
 normalise(s) = strip(replace(join(rstrip.(split(s, '\n')), '\n'), r"\n{3,}" => "\n\n"))
 
+# The reference page is Weave 0.10.12's output on Julia 1.13, whose Markdown standard library
+# prints a hard line break, `LineBreak()`, as an empty line; Julia 1.15 prints it as a line that
+# holds only `\`. On a Julia other than 1.13 the comparison drops such a line first.
+hardbreaks(s) = VERSION.minor == 13 ? s : replace(s, r"^\\$"m => "")
+
 # Writes `text` to `<dir>/<name>` and returns its path.
 function page(dir, text; name = "page.jmd")
     path = joinpath(dir, name)
@@ -52,7 +57,7 @@ end
     path = render_page(joinpath(FIXTURES, "page.jmd"), out, FixtureModule)
     @test path == joinpath(out, "page.md")
     @test isfile(path)
-    @test normalise(read(path, String)) ==
+    @test normalise(hardbreaks(read(path, String))) ==
           normalise(read(joinpath(FIXTURES, "page.expected.md"), String))
 end
 
@@ -62,16 +67,18 @@ end
     chunk = "```julia\nwrite(\"written.txt\", \"x\"); nothing\n```\n"
     src = page(dir, "# Page\n\n" * chunk)
     bad = page(dir, "# Page\n\n" * chunk * "\n```julia\nerror(\"boom\")\n```\n"; name = "bad.jmd")
+    # `pwd()` returns the resolved path, and a temporary directory can lie below a link, such as
+    # `/var` on macOS, so the directories are compared by `realpath`
     cd(caller) do
         path = render_page(src, "out", Module())
         @test path == joinpath("out", "page.md")
-        @test pwd() == caller
+        @test realpath(pwd()) == realpath(caller)
         @test isfile(joinpath(caller, "out", "written.txt"))
         @test read(joinpath(caller, "out", "written.txt"), String) == "x"
         @test !isfile(joinpath(caller, "written.txt"))
 
         @test_throws LoadError render_page(bad, "out2", Module())
-        @test pwd() == caller
+        @test realpath(pwd()) == realpath(caller)
         @test isfile(joinpath(caller, "out2", "written.txt"))
         @test !isfile(joinpath(caller, "written.txt"))
     end

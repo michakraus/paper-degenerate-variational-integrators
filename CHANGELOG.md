@@ -28,10 +28,11 @@ failure this prevents.
   as code or options and the driver would copy as text: a chunk opened by ```` ~~~julia ````,
   ```` ~~~{julia} ```` or ```` ```{julia} ````, a line that starts with `!` and white space, and a
   YAML header on the first line. No page uses any of these. `test/integration/render_page.jl`
-  compares the driver's output for a fixture page with the page that Weave 0.10.12 wrote for it, up
-  to trailing spaces and runs of blank lines. On `lotka-volterra-2d-singular-dvi.jmd`, shortened to
-  20 steps (5 for the Poincaré invariants), the driver and Weave 0.10.12 write the same page and the
-  same 37 files below the output directory.
+  compares the driver's output for a fixture page with the page that Weave 0.10.12 wrote for it on
+  Julia 1.13, up to trailing spaces and runs of blank lines; on another Julia it also drops each
+  line that holds only `\`, the form in which Julia 1.15's Markdown prints a hard line break. On
+  `lotka-volterra-2d-singular-dvi.jmd`, shortened to 20 steps (5 for the Poincaré invariants), the
+  driver and Weave 0.10.12 write the same page and the same 37 files below the output directory.
 
 - **The bounds rise to GeometricIntegrators `"0.19"`, GeometricIntegratorsBase `"0.7"` and
   GeometricProblems `"0.10"`** (from `"0.18.6"`, `"0.6.9"` and `"0.9.1"`), in `Project.toml`.
