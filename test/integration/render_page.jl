@@ -124,6 +124,31 @@ end
     end
 end
 
+@testset "Other chunk fences, inline code lines and a YAML header are refused" begin
+    dir = mktempdir()
+    out = joinpath(dir, "out")
+    fence = "a chunk fence other than ```julia is not supported"
+    bang = "an inline code line `! …` is not supported"
+    yaml = "a YAML header is not supported"
+    cases = ("tilde.jmd" => ("# Page\n\n~~~julia\nnothing\n~~~\n", 3, fence),
+        "tilde-braces.jmd" => ("# Page\n\n~~~{julia}\nnothing\n~~~\n", 3, fence),
+        "braces.jmd" => ("# Page\n\n```{julia}\nnothing\n```\n", 3, fence),
+        "bang.jmd" => ("# Page\n\n! 2 + 3\n", 3, bang),
+        "yaml.jmd" => ("---\ntitle: Page\n---\n\n# Page\n", 1, yaml))
+    for (name, (text, line, phrase)) in cases
+        src = page(dir, text; name)
+        err = argument_error(() -> render_page(src, out, Module()))
+        @test err isa ArgumentError
+        @test err !== nothing && err.msg == "$(src):$(line): $(phrase)"
+        @test !isfile(joinpath(out, first(splitext(name)) * ".md"))
+    end
+    # the same characters elsewhere are text
+    text = "# Page\n\nA line with ! 2 + 3 and ~~~julia inside.\n\n" *
+           "![figure](figure.png)\n\n---\n\nText.\n"
+    src = page(dir, text; name = "text.jmd")
+    @test read(render_page(src, out, Module()), String) == text
+end
+
 @testset "A page without a chunk is copied" begin
     dir = mktempdir()
     text = "# Poincaré\n\nA paragraph with `code`, Δt and – a dash.\n\n```math\n" *

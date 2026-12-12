@@ -19,7 +19,10 @@ its place in the page.
 A page fails rather than carry an error or a value: an exception of a chunk propagates as
 `include_string` raises it, and a chunk whose value is not `nothing`, a chunk header with options,
 inline code (`` `j …` `` or `` `julia …` ``) and a chunk that is not closed each throw an
-`ArgumentError` that names the page and the line. A page that fails writes no page file.
+`ArgumentError` that names the page and the line. So do three more forms of a chunk, of inline
+code and of options: a chunk opened by ```` ~~~julia ```` or ```` ```{julia} ````, a line that
+starts with `!` and white space, and a YAML header, a first line equal to `---`. A page that fails
+writes no page file.
 """
 function render_page(source::AbstractString, out_dir::AbstractString, mod::Module)
     lines = readlines(source; keep = true)
@@ -52,6 +55,12 @@ function render_page(source::AbstractString, out_dir::AbstractString, mod::Modul
         else
             occursin(r"`j |`julia ", line) &&
                 throw(ArgumentError("$(source):$(i): inline code is not supported"))
+            startswith(line, r"~~~\{?julia|```\{julia") && throw(ArgumentError(
+                "$(source):$(i): a chunk fence other than ```julia is not supported"))
+            startswith(line, r"!\s") && throw(ArgumentError(
+                "$(source):$(i): an inline code line `! …` is not supported"))
+            i == 1 && rstrip(line) == "---" &&
+                throw(ArgumentError("$(source):$(i): a YAML header is not supported"))
             write(page, line)
             i += 1
         end
