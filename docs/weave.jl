@@ -1,9 +1,10 @@
 #
-# Weave the documentation pages of one problem into `docs/src/<problem>/`.
+# Render the documentation pages of one problem into `docs/src/<problem>/`, with `render_page`
+# of `render_page.jl`.
 #
 #   julia --project=.. weave.jl <problem> [<page> ...]
 #
-# With no page arguments all method families of `<problem>` are woven; naming individual
+# With no page arguments all method families of `<problem>` are rendered; naming individual
 # pages allows the CI workflow to build them as parallel matrix jobs.
 #
 # Examples:
@@ -13,7 +14,6 @@
 #
 
 using GeometricIntegrators
-using Weave
 
 import DegenerateVariationalIntegrators as DVI
 
@@ -55,7 +55,7 @@ end
 
 const problem, modname, pages = parse_arguments(ARGS)
 
-Weave.set_chunk_defaults!(:echo => false, :results => "raw")
+include(joinpath(@__DIR__, "render_page.jl"))
 
 include(joinpath(@__DIR__, "../src/$(problem).jl"))
 
@@ -68,8 +68,5 @@ const mod = getfield(Main, modname)
 DVI.quiet_solver_warnings!()
 
 for page in pages
-    weave(source_path(problem, page),
-        out_path = "src/$(problem)",
-        doctype = "github",
-        mod = mod)
+    render_page(source_path(problem, page), "src/$(problem)", mod)
 end

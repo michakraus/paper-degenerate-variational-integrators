@@ -12,7 +12,7 @@ The degenerate variational integrators of the paper are the methods `DVIA` and `
 
 ## Reproducing the Figures
 
-Weave all pages of one example into `build/`:
+Render all pages of one example into `build/`:
 
 ```
 make lvsingular
@@ -21,7 +21,7 @@ make mcpsingular
 make mcpstandard
 ```
 
-Build the documentation, including all figures, in `docs/build/` (`-j16` weaves the sixteen
+Build the documentation, including all figures, in `docs/build/` (`-j16` renders the sixteen
 pages in parallel):
 
 ```

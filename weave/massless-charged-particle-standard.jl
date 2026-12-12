@@ -1,26 +1,20 @@
 
-using Weave
-
-Weave.set_chunk_defaults!(:echo => false, :results => "raw")
+include("../docs/render_page.jl")
 
 include("../src/massless-charged-particle-standard.jl")
 
-weave("weave/massless-charged-particle-standard-dvi.jmd",
-    out_path = "build/massless-charged-particle-standard",
-    doctype = "github",
-    mod = MasslessChargedParticleStandardDVI)
+render_page("weave/massless-charged-particle-standard-dvi.jmd",
+    "build/massless-charged-particle-standard",
+    MasslessChargedParticleStandardDVI)
 
-weave("weave/massless-charged-particle-standard-srk.jmd",
-    out_path = "build/massless-charged-particle-standard",
-    doctype = "github",
-    mod = MasslessChargedParticleStandardDVI)
+render_page("weave/massless-charged-particle-standard-srk.jmd",
+    "build/massless-charged-particle-standard",
+    MasslessChargedParticleStandardDVI)
 
-weave("weave/massless-charged-particle-standard-firk.jmd",
-    out_path = "build/massless-charged-particle-standard",
-    doctype = "github",
-    mod = MasslessChargedParticleStandardDVI)
+render_page("weave/massless-charged-particle-standard-firk.jmd",
+    "build/massless-charged-particle-standard",
+    MasslessChargedParticleStandardDVI)
 
-weave("weave/massless-charged-particle-standard-vprk-gauss.jmd",
-    out_path = "build/massless-charged-particle-standard",
-    doctype = "github",
-    mod = MasslessChargedParticleStandardDVI)
+render_page("weave/massless-charged-particle-standard-vprk-gauss.jmd",
+    "build/massless-charged-particle-standard",
+    MasslessChargedParticleStandardDVI)

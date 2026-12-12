@@ -14,6 +14,22 @@ failure this prevents.
 
 ### Changed
 
+- **The pages are rendered without Weave.** `docs/render_page.jl` defines
+  `render_page(source, out_dir, mod)`, which renders one `.jmd` page into Markdown as Weave 0.10.12
+  did with the chunk settings of the drivers (`:echo => false, :results => "raw"`, doctype
+  `"github"`): it runs each chunk in the problem's module, with the output directory as the working
+  directory, and puts what the chunk prints in its place. `docs/weave.jl` and the four `weave/*.jl`
+  drivers call it in place of `weave`; their file names and command lines stay, and Weave leaves
+  `[deps]` and `[compat]`. The reason: Weave cannot share an environment with GeometricSolvers,
+  which GeometricIntegrators 0.21 requires. Where Weave wrote an error or a value into a page, the
+  driver throws: an exception of a chunk propagates, and a chunk whose value is not `nothing`, a
+  chunk header with options, inline code and a chunk that is not closed each raise an
+  `ArgumentError` that names the page and the line. No page uses any of these.
+  `test/integration/render_page.jl` compares the driver's output for a fixture page with the page
+  that Weave 0.10.12 wrote for it, up to trailing spaces and runs of blank lines. On `lotka-volterra-2d-singular-dvi.jmd`, shortened
+  to 20 steps (5 for the Poincaré invariants), the driver and Weave 0.10.12 write the same page and
+  the same 37 files below the output directory.
+
 - **The bounds rise to GeometricIntegrators `"0.19"`, GeometricIntegratorsBase `"0.7"` and
   GeometricProblems `"0.10"`** (from `"0.18.6"`, `"0.6.9"` and `"0.9.1"`), in `Project.toml`.
   Compat-only; no code or behaviour changes. The breaking changes of these releases do not reach this

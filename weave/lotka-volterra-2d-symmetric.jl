@@ -1,26 +1,20 @@
 
-using Weave
-
-Weave.set_chunk_defaults!(:echo => false, :results => "raw")
+include("../docs/render_page.jl")
 
 include("../src/lotka-volterra-2d-symmetric.jl")
 
-weave("weave/lotka-volterra-2d-symmetric-dvi.jmd",
-    out_path = "build/lotka-volterra-2d-symmetric",
-    doctype = "github",
-    mod = LotkaVolterra2dSymmetricDVI)
+render_page("weave/lotka-volterra-2d-symmetric-dvi.jmd",
+    "build/lotka-volterra-2d-symmetric",
+    LotkaVolterra2dSymmetricDVI)
 
-weave("weave/lotka-volterra-2d-symmetric-srk.jmd",
-    out_path = "build/lotka-volterra-2d-symmetric",
-    doctype = "github",
-    mod = LotkaVolterra2dSymmetricDVI)
+render_page("weave/lotka-volterra-2d-symmetric-srk.jmd",
+    "build/lotka-volterra-2d-symmetric",
+    LotkaVolterra2dSymmetricDVI)
 
-weave("weave/lotka-volterra-2d-symmetric-firk.jmd",
-    out_path = "build/lotka-volterra-2d-symmetric",
-    doctype = "github",
-    mod = LotkaVolterra2dSymmetricDVI)
+render_page("weave/lotka-volterra-2d-symmetric-firk.jmd",
+    "build/lotka-volterra-2d-symmetric",
+    LotkaVolterra2dSymmetricDVI)
 
-weave("weave/lotka-volterra-2d-symmetric-vprk-gauss.jmd",
-    out_path = "build/lotka-volterra-2d-symmetric",
-    doctype = "github",
-    mod = LotkaVolterra2dSymmetricDVI)
+render_page("weave/lotka-volterra-2d-symmetric-vprk-gauss.jmd",
+    "build/lotka-volterra-2d-symmetric",
+    LotkaVolterra2dSymmetricDVI)
