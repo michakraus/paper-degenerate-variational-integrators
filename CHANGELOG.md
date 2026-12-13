@@ -24,9 +24,10 @@ failure this prevents.
   Julia 1.12 can no longer install this version. The nonlinear solver is GeometricSolvers' `Newton`
   in place of SimpleSolvers', and a solve that does not converge stops at its
   `max_iterations = 100` or after `max_stalls = 2` in place of SimpleSolvers' stagnation test and
-  the `f_stall_window = 50` of GeometricIntegratorsBase 0.7. A failed step is no longer a `NonlinearSolverException`: the run
-  reports it in its `retcode`. `integrate_partial(iode, method; options...)` in `src/common.jl`
-  now runs GeometricIntegratorsBase's own run (`init` with `on_failure = :warn`, then `solve!`), and
+  the `f_stall_window = 50` of GeometricIntegratorsBase 0.7. A failed step is no longer a
+  `NonlinearSolverException`: the run reports it in its `retcode`.
+  `integrate_partial(iode, method; options...)` in `src/common.jl` now runs
+  GeometricIntegratorsBase's own run (`init` with `on_failure = :warn`, then `solve!`), and
   its third value is `nothing` when the run's `retcode` is `Success`, the `retcode` when it is any
   other, and the caught exception when a step throws; `last_good` leaves out a copied state that
   holds a `NaN`. The keyword `verbosity`, which GeometricIntegratorsBase 0.8 refuses, and with it
@@ -48,9 +49,9 @@ failure this prevents.
   a run or an ensemble that crashes: the 16 crash lines of a run name the retcode `Unstable` as
   their cause, 12 of them after another number of steps, and the 12 lines of an ensemble show its
   invariant over another number of steps. 25 runs that complete all their steps get the new line on
-  failed solves, where the published pages had none (—). Every figure of every page is regenerated, and the figures of a run whose line
-  changed cover its new number of steps. The table lists each changed line; it compares the two
-  stacks and ranks no method.
+  failed solves, where the published pages had none (—). Every figure of every page is
+  regenerated, and the figures of a run whose line changed cover its new number of steps. The
+  table lists each changed line; it compares the two stacks and ranks no method.
 
   | page | run | before | after |
   |:--|:--|:--|:--|
