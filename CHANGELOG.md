@@ -20,8 +20,9 @@ failure this prevents.
   `"0.7"`, `"0.10"`, `"0.5.1"` and `"1.12"`), and SimpleSolvers leaves `[deps]` and `[compat]`.
   GeometricIntegratorsBase 0.8 requires GeometricSolutions 0.7.4, and PoincareInvariants 0.5.3 and
   GeometricProblems 0.10.1 are the first releases that admit it. GeometricSolutions enters
-  `[deps]` with the bound `"0.7.4"`, because `src/common.jl` imports its `ReturnCode`. A caller on
-  Julia 1.12 can no longer install this version. The nonlinear solver is GeometricSolvers' `Newton`
+  `[deps]` with the bound `"0.7.4"`, because `src/common.jl` imports its `ReturnCode`.
+  GeometricIntegratorsBase 0.8 and GeometricSolvers require Julia 1.13, so a caller on Julia 1.12
+  can no longer install this version. The nonlinear solver is GeometricSolvers' `Newton`
   in place of SimpleSolvers', and a solve that does not converge stops at its
   `max_iterations = 100` or after `max_stalls = 2` in place of SimpleSolvers' stagnation test and
   the `f_stall_window = 50` of GeometricIntegratorsBase 0.7. A failed step is no longer a
