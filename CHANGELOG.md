@@ -14,6 +14,30 @@ failure this prevents.
 
 ### Changed
 
+- **The package runs on GeometricIntegrators 0.21 and GeometricIntegratorsBase 0.8.** The bounds
+  in `Project.toml` rise to GeometricIntegrators `"0.21"`, GeometricIntegratorsBase `"0.8"`,
+  GeometricProblems `"0.10.1"`, PoincareInvariants `"0.5.3"` and Julia `"1.13"` (from `"0.19"`,
+  `"0.7"`, `"0.10"`, `"0.5.1"` and `"1.12"`), and SimpleSolvers leaves `[deps]` and `[compat]`.
+  GeometricIntegratorsBase 0.8 requires GeometricSolutions 0.7.4, and PoincareInvariants 0.5.3 and
+  GeometricProblems 0.10.1 are the first releases that admit it. A caller on Julia 1.12 can no
+  longer install this version. The nonlinear solver is GeometricSolvers' `Newton` in place of
+  SimpleSolvers', and a solve that does not converge stops at its `max_iterations = 100` or after
+  `max_stalls = 2` in place of SimpleSolvers' stagnation test and the `f_stall_window = 50` of
+  GeometricIntegratorsBase 0.7. A failed step is no longer a `NonlinearSolverException`: the run
+  reports it in its `retcode`. `integrate_partial(iode, method; options...)` in `src/common.jl`
+  now runs GeometricIntegratorsBase's own run (`init` with `on_failure = :warn`, then `solve!`), and
+  its third value is `nothing` when the run's `retcode` is `Success`, the `retcode` when it is any
+  other, and the caught exception when a step throws; `last_good` leaves out a copied state that
+  holds a `NaN`. The keyword `verbosity`, which GeometricIntegratorsBase 0.8 refuses, and with it
+  `SOLVER_VERBOSITY`, go; `quiet_solver_warnings!()` installs only the log filter, whose
+  `QUIET_LOG_MODULES` gain `:GeometricIntegratorsBase`. A page line reads "Simulation crashed after
+  N of M time steps: solver error – <retcode>." for a run that ends early with a failed solve, in
+  place of SimpleSolvers' message or "NaNs detected in the solution", and a run that completes all
+  M steps with failed solves gets the new line "Simulation completed all M time steps, but the
+  nonlinear solver failed in K of them: <retcode>."; on SimpleSolvers such a run wrote no line. The
+  comment above `integrate_partial` no longer names `f_stall_window` or step counts, so K4 is
+  removed. `test/integration/run_outcome.jl` tests the outcome of a run, the page line and the
+  log filter, in the `core` group.
 - **The pages are rendered without Weave.** `docs/render_page.jl` defines
   `render_page(source, out_dir, mod)`, which renders one `.jmd` page into Markdown as Weave 0.10.12
   did with the chunk settings of the drivers (`:echo => false, :results => "raw"`, doctype

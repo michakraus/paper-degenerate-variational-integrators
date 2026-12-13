@@ -24,11 +24,3 @@
   six-line tuple; a helper `test/helpers/problems.jl` would hold it once
 - kind: defect
 - found: 2026-09-27
-
-### K4 · The solver-options comment gives stale step counts
-
-- location: `src/common.jl:143`
-- evidence: `src/common.jl:143–149` give the step counts of `ctdvi` and `cmdvi` measured with
-  dependency versions older than the ones `origin/main` resolves
-- kind: docs
-- found: 2026-10-08; the step counts are from commit 330064b (2026-08-14)
