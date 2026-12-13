@@ -116,9 +116,9 @@ end
 # of a step) does not discard the whole run: the solution is kept up to the last good time step.
 # Returns `(sol, last_good, err)`. `err` is `nothing` when the run's `retcode` is `Success`, the
 # run's `retcode` when it is any other, and the caught exception when a step threw. `last_good`
-# is the number of steps copied into the solution whose state holds no `NaN`. The steps after
-# `last_good` are padded with the state at `last_good`, so that the plots and the invariants
-# never see a `NaN` or uninitialised data.
+# is the number of steps copied into the solution whose state holds no `NaN` in any variable,
+# such as `q`, `p` or `ṗ`. The steps of `q` and `p` after `last_good` are padded with the state
+# at `last_good`, so that the plots and the invariants never see a `NaN` or uninitialised data.
 #
 # The run is GeometricIntegratorsBase's: `init` builds it with `on_failure = :warn`, so that a
 # step whose solve ends with `NONFINITE` or `SINGULAR` ends the run before it is copied, a step
@@ -143,7 +143,7 @@ function integrate_partial(iode, method; options...)
 
     last_good = if err isa ReturnCode.T
         n = run.stats.naccept
-        n ≥ 1 && (any(isnan, sol.q[n]) || any(isnan, sol.p[n])) ? n - 1 : n
+        n ≥ 1 && any(k -> k !== :t && any(isnan, sol[k][n]), keys(sol)) ? n - 1 : n
     elseif err === nothing
         run.stats.naccept
     else

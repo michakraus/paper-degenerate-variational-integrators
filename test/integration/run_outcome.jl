@@ -54,6 +54,20 @@ end
         (last_good + 1):10)
 end
 
+@testset "A NaN in a variable other than q and p is not good" begin
+    # The run of `VPRKGauss(1)` on the symmetric problem at the pages' time step of 0.1 ends on
+    # a copied state whose `NaN` is in `ṗ`, a variable that the padding leaves as it is.
+    prob = GeometricProblems.LotkaVolterra2dSymmetric.iodeproblem(; timestep = 0.1,
+        timespan = (0, 10.0))
+    sol, last_good, err = DVI.integrate_partial(prob, VPRKGauss(1))
+    n = sol.stats.naccept
+
+    @test err == ReturnCode.Unstable
+    @test any(isnan, sol[:ṗ][n])
+    @test last_good == n - 1
+    @test all(n -> all(isfinite, sol.q[n]) && all(isfinite, sol.p[n]), 0:100)
+end
+
 @testset "An exception out of a step is caught" begin
     # The velocity field throws from t = 0.25 on, which the stages of RK4 reach first in step 3
     # (from t = 0.2) and in no earlier step (the last stage of step 2 is at t = 0.2).
