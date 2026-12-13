@@ -24,7 +24,7 @@ const problems = (
 # degenerate Lagrangians – a stage value may leave the domain of the logarithm – and is
 # tolerated; every other exception propagates and fails the test. The suite runs the
 # diverging methods on purpose and only asks whether they raise; a failed solve is a status of
-# the run, not an exception, and a one-step run warns at most once.
+# the run, not an exception.
 function integrates(iode, method)
     try
         integrate(iode, method; f_abstol = 1E-14, f_reltol = 1E-14)
