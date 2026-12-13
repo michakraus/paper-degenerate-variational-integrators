@@ -24,3 +24,15 @@
   six-line tuple; a helper `test/helpers/problems.jl` would hold it once
 - kind: defect
 - found: 2026-09-27
+
+### K5 · An exception of the vector field at the initial time escapes `integrate_partial`
+
+- location: `src/common.jl` `function integrate_partial(`
+- evidence: `GIB.init` evaluates the vector field when it builds the run, and runs outside the
+  `try`; with `v!(v, t, q, p, params) = (v[1] = log(-1.0); nothing)`,
+  `integrate_partial(PODEProblem(v!, f!, (0.0, 1.0), 0.1, [1.0], [0.0]), RK4())` propagates a
+  `DomainError` instead of returning it as `err`. An ensemble member whose initial point leaves
+  the domain of the logarithm stops the page instead of giving a crash line.
+- kind: defect
+- found: 2026-12-13; the code on `origin/main` calls `GIB.solutionstep(int, sol[0])` before its
+  `try` and propagates the same exception

@@ -6,6 +6,13 @@ import DegenerateVariationalIntegrators as DVI
 
 const ReturnCode = DVI.ReturnCode
 
+# `ReturnCode` is bound through a package in the `[deps]` of this package, not through a binding
+# of another package.
+@testset "ReturnCode comes from a direct dependency" begin
+    owner = parentmodule(ReturnCode)
+    @test Base.identify_package(DVI, string(nameof(owner))) == Base.PkgId(owner)
+end
+
 # The problem of the module `M` over `nt` steps of the module's own time step.
 problem(M, nt) = M.iodeproblem(; timestep = M.Δt, timespan = (0, nt * M.Δt))
 symmetric(nt) = problem(GeometricProblems.LotkaVolterra2dSymmetric, nt)
