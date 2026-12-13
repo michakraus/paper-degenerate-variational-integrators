@@ -40,16 +40,18 @@ failure this prevents.
   nonlinear solver failed in K of them: <retcode>."; on SimpleSolvers such a run wrote no line. The
   comment above `integrate_partial` no longer names `f_stall_window` or step counts, so K4 is
   removed. `test/integration/run_outcome.jl` tests the outcome of a run, the page line and the
-  log filter, in the `core` group.
+  log filter, in the `core` group. `test/tableau_lists.jl` moves from the `core` group to the
+  `slow` group, which a run with no test arguments also runs: on the new stack it takes 94.5 s in a
+  fresh process, longer than the 60 s that a `core` file may take.
 
-  The pages were re-run on this stack (Documentation run 49063207769), and 54 outcome lines differ
+  The pages were re-run on this stack (Documentation run 49075726678), and 53 outcome lines differ
   from those of the published pages (`gh-pages` `bd0b2df`, built from `e5dd250`). The cause of each
   is the change of stack above: GeometricSolvers' `Newton` with `max_iterations = 100` and
   `max_stalls = 2` in place of SimpleSolvers' solver, its stagnation test and
   `f_stall_window = 50`, and a failed step reported by the run's `retcode`. 27 lines are those of
   a run or an ensemble that crashes: the 16 crash lines of a run name the retcode `Unstable` as
   their cause, 11 of them after another number of steps, and the 11 lines of an ensemble show its
-  invariant over another number of steps. 27 runs that complete all their steps get the new line on
+  invariant over another number of steps. 26 runs that complete all their steps get the new line on
   failed solves, where the published pages had none (—); K6 records that their counts of failed
   solves differ between page runs. Every figure of every page is regenerated, and the figures
   of a run whose line changed cover its new number of steps. The table lists each changed line; it
@@ -104,13 +106,12 @@ failure this prevents.
   | massless-charged-particle-standard/massless-charged-particle-standard-firk | Gauss(5) | — | Simulation completed all 100000 time steps, but the nonlinear solver failed in 3 of them: MaxIters. |
   | massless-charged-particle-standard/massless-charged-particle-standard-firk | Gauss(6) | — | Simulation completed all 100000 time steps, but the nonlinear solver failed in 3 of them: MaxIters. |
   | massless-charged-particle-standard/massless-charged-particle-standard-srk | DVRK(Gauss(1)) | — | Simulation completed all 100000 time steps, but the nonlinear solver failed in 16699 of them: MaxIters. |
-  | massless-charged-particle-standard/massless-charged-particle-standard-srk | DVRK(Gauss(5)) | — | Simulation completed all 100000 time steps, but the nonlinear solver failed in 1 of them: MaxIters. |
-  | massless-charged-particle-standard/massless-charged-particle-standard-vprk-gauss | VPRKGauss(1) | — | Simulation completed all 100000 time steps, but the nonlinear solver failed in 9 of them: MaxIters. |
-  | massless-charged-particle-standard/massless-charged-particle-standard-vprk-gauss | VPRKGauss(2) | — | Simulation completed all 100000 time steps, but the nonlinear solver failed in 1 of them: MaxIters. |
-  | massless-charged-particle-standard/massless-charged-particle-standard-vprk-gauss | VPRKGauss(3) | — | Simulation completed all 100000 time steps, but the nonlinear solver failed in 2 of them: MaxIters. |
-  | massless-charged-particle-standard/massless-charged-particle-standard-vprk-gauss | VPRKGauss(4) | — | Simulation completed all 100000 time steps, but the nonlinear solver failed in 1 of them: MaxIters. |
-  | massless-charged-particle-standard/massless-charged-particle-standard-vprk-gauss | VPRKGauss(5) | — | Simulation completed all 100000 time steps, but the nonlinear solver failed in 3 of them: MaxIters. |
-  | massless-charged-particle-standard/massless-charged-particle-standard-vprk-gauss | VPRKGauss(6) | — | Simulation completed all 100000 time steps, but the nonlinear solver failed in 3 of them: MaxIters. |
+  | massless-charged-particle-standard/massless-charged-particle-standard-vprk-gauss | VPRKGauss(1) | — | Simulation completed all 100000 time steps, but the nonlinear solver failed in 14 of them: MaxIters. |
+  | massless-charged-particle-standard/massless-charged-particle-standard-vprk-gauss | VPRKGauss(2) | — | Simulation completed all 100000 time steps, but the nonlinear solver failed in 16 of them: MaxIters. |
+  | massless-charged-particle-standard/massless-charged-particle-standard-vprk-gauss | VPRKGauss(3) | — | Simulation completed all 100000 time steps, but the nonlinear solver failed in 9 of them: MaxIters. |
+  | massless-charged-particle-standard/massless-charged-particle-standard-vprk-gauss | VPRKGauss(4) | — | Simulation completed all 100000 time steps, but the nonlinear solver failed in 9 of them: MaxIters. |
+  | massless-charged-particle-standard/massless-charged-particle-standard-vprk-gauss | VPRKGauss(5) | — | Simulation completed all 100000 time steps, but the nonlinear solver failed in 5 of them: MaxIters. |
+  | massless-charged-particle-standard/massless-charged-particle-standard-vprk-gauss | VPRKGauss(6) | — | Simulation completed all 100000 time steps, but the nonlinear solver failed in 7 of them: MaxIters. |
 
 - **The pages are rendered without Weave.** `docs/render_page.jl` defines
   `render_page(source, out_dir, mod)`, which renders one `.jmd` page into Markdown as Weave 0.10.12

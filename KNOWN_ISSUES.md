@@ -51,7 +51,13 @@
   `Gauss(1)` 2 and 7, and 2 runs, `VPRKGauss(3)` of the singular page and `DVRK(Gauss(5))` of the
   standard page, fail in 2 and 1 steps where run 49058908655 had no failed solve; it has 27 such
   lines. `src/` and `test/` code are the same on `b6d9e5e` and `3135723`, which changes one
-  comment (`git diff b6d9e5e 3135723 -- src test`). All runs are on `ubuntu-latest` with Julia
+  comment (`git diff b6d9e5e 3135723 -- src test`). Run 49075726678 (on `7fa744f`) differs from
+  run 49063207769 on 7 such lines, on the pages `massless-charged-particle-standard-vprk-gauss`
+  and `-srk`: the 6 lines of `VPRKGauss(1)` to `VPRKGauss(6)` change their count, for example
+  `VPRKGauss(1)` 9 and 14, and `DVRK(Gauss(5))` has no failed solve where run 49063207769 had 1;
+  it has 26 such lines. Between `3135723` and `7fa744f`, `src/` and `test/` differ only in the
+  test group of `test/runtests.jl` that includes `test/tableau_lists.jl`
+  (`git diff 3135723 7fa744f -- src test`). All runs are on `ubuntu-latest` with Julia
   `1`; the cause (the runner's hardware, a resolved version, or the solver's sensitivity at
   `f_abstol = 1E-14`) is not measured.
 - kind: not verified
