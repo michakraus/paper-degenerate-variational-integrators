@@ -21,7 +21,7 @@ Documenter = "1"
 # and both require SimpleSolvers 0.14.1. GeometricIntegratorsBase puts
 # `f_stall_window = 50` in `default_options` and merges it into whatever `integrate_partial` passes;
 # see the note above that function in `src/common.jl`.
-GeometricIntegrators = "0.19"
+GeometricIntegrators = "0.19, 0.20"
 GeometricIntegratorsBase = "0.7"
 GeometricProblems = "0.10"
 Logging = "1"
