@@ -45,8 +45,14 @@
   the pages `massless-charged-particle-standard-firk` and `-vprk-gauss`: for example `Gauss(1)` 7
   and 2, `VPRKGauss(2)` 16 and 1. The `src/` of the two commits differs only in the `NaN` check
   of `last_good`, which reads the run after it ends and does not reach `stats.nnonlinconvfail`
-  (`git diff 2d77b86 b6d9e5e -- src`). Both runs are on `ubuntu-latest` with Julia `1`; the
-  cause (the runner's hardware, a resolved version, or the solver's sensitivity at
+  (`git diff 2d77b86 b6d9e5e -- src`). Run 49063207769 (on `3135723`) differs from run
+  49058908655 on 8 such lines, on the pages `massless-charged-particle-singular-vprk-gauss`,
+  `massless-charged-particle-standard-firk` and `-srk`: 6 change their count, for example
+  `Gauss(1)` 2 and 7, and 2 runs, `VPRKGauss(3)` of the singular page and `DVRK(Gauss(5))` of the
+  standard page, fail in 2 and 1 steps where run 49058908655 had no failed solve; it has 27 such
+  lines. `src/` and `test/` code are the same on `b6d9e5e` and `3135723`, which changes one
+  comment (`git diff b6d9e5e 3135723 -- src test`). All runs are on `ubuntu-latest` with Julia
+  `1`; the cause (the runner's hardware, a resolved version, or the solver's sensitivity at
   `f_abstol = 1E-14`) is not measured.
 - kind: not verified
 - found: 2026-12-13
