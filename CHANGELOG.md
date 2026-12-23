@@ -14,6 +14,11 @@ failure this prevents.
 
 ### Changed
 
+- **The test suite runs `ExplicitImports` in `test/quality/explicit_imports.jl`**, in the `core`
+  group, with `ExplicitImports` `"1.15"` in `test/Project.toml`. `integrate_partial` in
+  `src/common.jl` calls `ntime(sol)` directly instead of `GIB.ntime(sol)`, matching the rest of the
+  file and clearing the non-owner qualified access to `GeometricBase.ntime`.
+
 - **The package runs on GeometricIntegrators 0.21 and GeometricIntegratorsBase 0.8.** The bounds
   in `Project.toml` rise to GeometricIntegrators `"0.21"`, GeometricIntegratorsBase `"0.8"`,
   GeometricProblems `"0.10.1"`, PoincareInvariants `"0.5.3"` and Julia `"1.13"` (from `"0.19"`,
