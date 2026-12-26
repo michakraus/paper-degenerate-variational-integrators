@@ -1,16 +1,9 @@
 using Test
 using GeometricIntegrators
-import GeometricProblems
 using DegenerateVariationalIntegrators
 import DegenerateVariationalIntegrators as DVI
 
-# All problem modules export `iodeproblem` and `Δt`, so they are addressed by their module.
-const problems = (
-    GeometricProblems.LotkaVolterra2dSingular,
-    GeometricProblems.LotkaVolterra2dSymmetric,
-    GeometricProblems.MasslessChargedParticleSingular,
-    GeometricProblems.MasslessChargedParticle
-)
+include("helpers/problems.jl")
 
 # The Poincaré invariants of `run_poincare`, with a handful of sample points over a handful of time
 # steps: what is asserted here is the wiring — that the ensemble is built, advected and evaluated,
